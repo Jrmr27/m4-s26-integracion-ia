@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>M4-S26 · Integración IA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="tag">M4-S26 · Actividad individual</p>
+    <h1>Diagnóstico técnico-económico de integración IA</h1>
+    <p>Aplicación web estática para analizar una integración de IA generativa en atención al cliente B2B.</p>
+  </header>
+
+  <main>
+    <section id="caso" class="card">
+      <h2>1. Caso</h2>
+      <p>Una empresa mediana de servicios B2B quiere mejorar su atención al cliente usando IA generativa. Actualmente recibe tickets que deben ser leídos, clasificados y respondidos por agentes humanos. La idea es usar IA para resumir tickets, sugerir respuestas, buscar información en documentos internos y reducir el tiempo medio de respuesta, sin perder control sobre costes, datos personales y trazabilidad.</p>
+    </section>
+
+    <section id="datos" class="card">
+      <h2>2. Datos de entrada</h2>
+      <div class="grid">
+        <label>Tickets mensuales<input id="tickets" type="number" value="12000" min="0"></label>
+        <label>Consultas IA por ticket<input id="consultas" type="number" value="2" min="0"></label>
+        <label>Tokens entrada por consulta<input id="tokensEntrada" type="number" value="2500" min="0"></label>
+        <label>Tokens salida por consulta<input id="tokensSalida" type="number" value="600" min="0"></label>
+        <label>Tiempo actual por ticket (min)<input id="tiempoActual" type="number" value="12" min="0"></label>
+        <label>Tiempo esperado con IA (min)<input id="tiempoEsperado" type="number" value="8" min="0"></label>
+        <label>Coste hora soporte (€)<input id="costeHora" type="number" value="22" min="0"></label>
+      </div>
+      <button id="calcularBtn">Calcular resultados</button>
+    </section>
+
+    <section id="resultados" class="card">
+      <h2>3. Resultados calculados</h2>
+      <div class="results">
+        <p><strong>Consultas mensuales:</strong> <span id="rConsultas">-</span></p>
+        <p><strong>Tokens entrada mensuales:</strong> <span id="rEntrada">-</span></p>
+        <p><strong>Tokens salida mensuales:</strong> <span id="rSalida">-</span></p>
+        <p><strong>Tiempo ahorrado por ticket:</strong> <span id="rTiempoTicket">-</span></p>
+        <p><strong>Horas ahorradas al mes:</strong> <span id="rHoras">-</span></p>
+        <p><strong>Ahorro humano bruto:</strong> <span id="rAhorro">-</span></p>
+      </div>
+    </section>
+
+    <section id="matriz" class="card">
+      <h2>4. Matriz comparativa resumida</h2>
+      <table>
+        <thead>
+          <tr><th>Criterio</th><th>API externa</th><th>Cloud gestionado</th><th>Opción mejor</th><th>Motivo breve</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Coste inicial</td><td>Bajo</td><td>Medio</td><td>API externa</td><td>Permite empezar rápido con poca infraestructura.</td></tr>
+          <tr><td>Coste al escalar</td><td>Medio/alto</td><td>Medio</td><td>Cloud gestionado</td><td>Mejor control de consumo e integración con operación.</td></tr>
+          <tr><td>Facilidad de implantación</td><td>Alta</td><td>Media</td><td>API externa</td><td>Más rápida para un piloto inicial.</td></tr>
+          <tr><td>Protección de datos</td><td>Media</td><td>Alta</td><td>Cloud gestionado</td><td>Encaja mejor con permisos, control y datos personales.</td></tr>
+          <tr><td>Trazabilidad</td><td>Media</td><td>Alta</td><td>Cloud gestionado</td><td>Más fácil auditar accesos, logs y decisiones.</td></tr>
+          <tr><td>Latencia</td><td>Media</td><td>Media/alta</td><td>Cloud gestionado</td><td>Puede integrarse mejor con sistemas internos.</td></tr>
+          <tr><td>Dependencia del proveedor</td><td>Alta</td><td>Media/alta</td><td>A revisar</td><td>Ambas dependen de proveedor, pero de forma distinta.</td></tr>
+          <tr><td>Control técnico</td><td>Bajo/medio</td><td>Alto</td><td>Cloud gestionado</td><td>Permite más gobierno, seguridad y trazabilidad.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="raid" class="card">
+      <h2>5. Mini-RAID</h2>
+      <table>
+        <thead><tr><th>Tipo</th><th>Elemento identificado</th><th>Impacto</th><th>Acción propuesta</th></tr></thead>
+        <tbody>
+          <tr><td>Riesgo</td><td>Exponer datos personales en tickets enviados a la IA.</td><td>Alto</td><td>Minimizar datos, anonimizar cuando sea posible y mantener revisión humana.</td></tr>
+          <tr><td>Supuesto</td><td>Se asume que cada ticket genera 2 consultas IA.</td><td>Medio</td><td>Revisar el supuesto en el piloto con datos reales de uso.</td></tr>
+          <tr><td>Incidencia</td><td>Actualmente se tarda demasiado en leer, clasificar y responder tickets.</td><td>Alto</td><td>Usar IA como apoyo para resumen, clasificación y borrador de respuesta.</td></tr>
+          <tr><td>Dependencia</td><td>Dependencia del proveedor cloud o API elegida.</td><td>Medio/alto</td><td>Definir logs, contratos, límites de uso y plan de salida.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="decision" class="card decision">
+      <h2>6. Decisión final</h2>
+      <p><strong>Recomendación:</strong> elegiría la plataforma cloud gestionada.</p>
+      <p>La elijo porque, aunque no sea la opción más rápida ni la más barata al principio, encaja mejor con el caso: hay datos personales, revisión humana obligatoria y necesidad alta de trazabilidad. La API externa puede servir para un piloto muy pequeño, pero para una integración seria en un sistema de atención al cliente veo más defendible una solución con más control.</p>
+      <p><strong>Métrica de éxito:</strong> reducir el tiempo medio por ticket de 12 a 8 minutos manteniendo revisión humana en el 100% de respuestas enviadas al cliente.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Actividad M4-S26 · GitHub Pages · No usar datos reales ni claves API.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
